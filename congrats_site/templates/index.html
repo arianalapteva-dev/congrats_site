@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Мои страницы</h2>
+<a href="/create" class="btn">+ Создать новую страницу</a>
+<a href="/logout" style="float:right;">Выйти</a>
+<hr>
+{% for page in pages %}
+    <div style="border: 1px solid #ccc; padding: 10px; margin-bottom: 10px; border-radius: 5px;">
+        <h3>{{ page['title'] }} (для: {{ page['recipient'] }})</h3>
+        <p>Повод: {{ page['occasion'] }} | Статус: 
+            <b>{% if page['status'] == 'published' %}Опубликовано{% else %}Черновик{% endif %}</b>
+        </p>
+        {% if page['status'] == 'published' %}
+            <a href="/p/{{ page['slug'] }}" target="_blank" class="btn" style="background: #4caf50;">Открыть страницу (ссылка для гостей)</a>
+            <a href="/unpublish/{{ page['id'] }}" class="btn" style="background: #f44336;">Снять с публикации</a>
+            <a href="/moderate/{{ page['id'] }}" class="btn" style="background: #2196f3;">Модерация пожеланий</a>
+        {% else %}
+            <a href="/publish/{{ page['id'] }}" class="btn">Опубликовать</a>
+        {% endif %}
+    </div>
+{% else %}
+    <p>У вас пока нет страниц.</p>
+{% endfor %}
+{% endblock %}

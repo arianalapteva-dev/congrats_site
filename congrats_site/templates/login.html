@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{% if register %}Регистрация{% else %}Вход для организатора{% endif %}</h2>
+<form method="POST">
+    <input type="text" name="username" placeholder="Логин" required>
+    <input type="password" name="password" placeholder="Пароль" required>
+    <button type="submit" class="btn">{% if register %}Создать аккаунт{% else %}Войти{% endif %}</button>
+</form>
+<p>
+    {% if register %}
+        Уже есть аккаунт? <a href="/login">Войти</a>
+    {% else %}
+        Нет аккаунта? <a href="/register">Зарегистрироваться</a>
+    {% endif %}
+</p>
+{% endblock %}

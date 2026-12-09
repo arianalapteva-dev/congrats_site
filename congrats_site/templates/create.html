@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Создание страницы</h2>
+<form method="POST" enctype="multipart/form-data">
+    <label>Повод (Свадьба, Юбилей и т.д.):</label>
+    <input type="text" name="occasion" value="{{ form_data.get('occasion', '') }}" required>
+    
+    <label>Имя получателя:</label>
+    <input type="text" name="recipient" value="{{ form_data.get('recipient', '') }}" required>
+    
+    <label>Заголовок:</label>
+    <input type="text" name="title" value="{{ form_data.get('title', '') }}" required>
+    
+    <label>Текст поздравления:</label>
+    <textarea name="text" rows="5" required>{{ form_data.get('text', '') }}</textarea>
+    
+    <label>Обложка (JPG, PNG, WEBP):</label>
+    <input type="file" name="cover" accept="image/*">
+    
+    <button type="submit" class="btn">Сохранить как черновик</button>
+    <a href="/">Отмена</a>
+</form>
+{% endblock %}

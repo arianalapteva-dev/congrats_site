@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Модерация пожеланий для "{{ page['title'] }}"</h2>
+<a href="/">Назад в кабинет</a>
+<hr>
+{% for wish in wishes %}
+    <div style="border: 1px solid #ccc; padding: 10px; margin-bottom: 10px;">
+        <p><b>{{ wish['guest_name'] }}:</b> {{ wish['text'] }}</p>
+        <a href="/moderate/action/{{ wish['id'] }}/approve" class="btn" style="background: #4caf50;">Одобрить</a>
+        <a href="/moderate/action/{{ wish['id'] }}/reject" class="btn" style="background: #f44336;">Отклонить</a>
+    </div>
+{% else %}
+    <p>Нет новых пожеланий на модерации.</p>
+{% endfor %}
+{% endblock %}
